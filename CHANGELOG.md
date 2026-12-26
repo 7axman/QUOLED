@@ -1,5 +1,26 @@
 # Changelog
 
+## v4.2.1 — 2026-12-26 (polish)
+
+- Page 1 legibility (legend-free reading): "today" moved under the big spend
+  figure; the credit column is right-aligned as "left" above the figure with 2
+  decimals; the request bar shifted 1 px down to keep clear margins.
+- Gauge legend documented: README caption + table and an llms.txt line —
+  G = Gemini, O = Claude/GPT ("other"), 7 = weekly window, 5 = 5-hour window,
+  countdown = time to reset (UTC correct).
+- Wire-schema rename: the battery block key is `rbg30` throughout this public
+  repo (parser, struct fields, sim fixtures, demo frame, docs). The operator's
+  live host still emits the legacy key name; the host must emit `rbg30` before
+  any firmware built from this repo is flashed (flashing stays a separate,
+  gated decision). The legacy battery-key name itself is now gate-scanned.
+- PROFILE-README.draft.md moved out of this repository (kept as a local-only
+  draft elsewhere, figures still labeled UNATTESTED); the repo ships no profile
+  content.
+- Measured delta vs v4.2.0: static RAM unchanged 58,856 B (18.0%); flash
+  +88 B → 1,185,577 B (37.7%) for the page-1 label redesign (the sanitized
+  repo copy builds at 1,185,517 B; comment/log-label sanitization accounts
+  for the difference).
+
 ## v4.2.0 — 2026-12-26
 
 - UI de-clutter: page-indicator dots and the `dim/sh` footer telemetry removed;

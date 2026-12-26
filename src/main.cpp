@@ -68,10 +68,10 @@ struct TickerState {
   uint8_t  alert     = 0;
   char     alert_msg[24] = "";
 
-  int      sqw_batt_pct = -1;
-  char     sqw_status[16] = "?";
-  bool     sqw_charge_en = false;
-  float    sqw_temp_c    = 0.0f;
+  int      rbg30_batt_pct = -1;
+  char     rbg30_status[16]  = "?";
+  bool     rbg30_charge_en   = false;
+  float    rbg30_temp_c      = 0.0f;
 
   int      fleet_up    = 0;
   int      fleet_total = 0;
@@ -180,10 +180,10 @@ static bool parseTicker(const char* text, TickerState& s) {
   s.alert    = (uint8_t)clampInt(doc["alert"] | 0, 0, 255, 0);
   copyStr(s.alert_msg, sizeof(s.alert_msg), doc["alert_msg"]);
 
-  s.sqw_batt_pct = clampInt(doc["sqw"]["batt_pct"] | -1, -1, 100, -1);
-  copyStr(s.sqw_status, sizeof(s.sqw_status), doc["sqw"]["batt_status"]);
-  s.sqw_charge_en = doc["sqw"]["charge_en"] | false;
-  s.sqw_temp_c    = doc["sqw"]["temp_c"] | 0.0f;
+  s.rbg30_batt_pct = clampInt(doc["rbg30"]["batt_pct"] | -1, -1, 100, -1);
+  copyStr(s.rbg30_status, sizeof(s.rbg30_status), doc["rbg30"]["batt_status"]);
+  s.rbg30_charge_en = doc["rbg30"]["charge_en"] | false;
+  s.rbg30_temp_c    = doc["rbg30"]["temp_c"] | 0.0f;
 
   s.fleet_up    = clampInt(doc["fleet"]["up"] | 0, 0, 9999, 0);
   s.fleet_total = clampInt(doc["fleet"]["total"] | 0, 0, 9999, 0);

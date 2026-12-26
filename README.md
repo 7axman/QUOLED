@@ -46,6 +46,16 @@ from a production feed.
 |---|---|
 | ![page1](docs/img/quoled-page1-openrouter.png) | ![page2](docs/img/quoled-page2-quotas.png) |
 
+*Rendered from firmware framebuffer (demo data)* — Page 2 gauge legend: **G** = Gemini · **O** = Claude/GPT ("other") · **7** = weekly window · **5** = 5-hour window · **2h59m** = time to reset (UTC correct).
+
+| Gauge label | Meaning |
+|---|---|
+| **G** | Gemini |
+| **O** | Claude/GPT ("other") |
+| **7** | weekly window |
+| **5** | 5-hour window |
+| **2h59m** | time to reset (UTC correct) |
+
 | Alert state | Feed aging | Stale |
 |---|---|---|
 | ![alert](docs/img/quoled-alert.png) | ![age](docs/img/quoled-feed-age.png) | ![stale](docs/img/quoled-stale.png) |
@@ -98,7 +108,7 @@ safe default — an old publisher can never break a new firmware:
 | `shift_px` | 0–2 | burn-in shift amplitude |
 | `page_s` | s | page dwell time |
 | `alert` / `alert_msg` | 0/1, str | alert flag + message |
-| `sqw.{batt_pct,batt_status,charge_en,temp_c}` | num/str/bool | battery sensor block |
+| `rbg30.{batt_pct,batt_status,charge_en,temp_c}` | num/str/bool | battery sensor block |
 | `fleet.{up,total,down[]}` | num/num/str[] | fleet health block |
 | `or.{spend_today,cred_left,free_used,free_limit,currency}` | num/str | API spend + free-quota block |
 | `g.{gem_wk,gem_5h,gem_5h_reset,cld_wk,cld_5h,cld_5h_reset}` | num/str | provider quota block (`-1` = unknown sentinel; resets accept short `DDThh:mm` or full ISO `Z` stamps) |
@@ -123,6 +133,9 @@ safe default — an old publisher can never break a new firmware:
   framebuffer render path). Runtime hardware behaviour — wifi heap headroom, real
   RSSI/power draw, SD endurance — awaits a bench window. The RAM figure counts
   static DRAM only.
+- The public wire schema names the battery block `rbg30`; the operator's live
+  host still emits the legacy key name until updated — firmware built from this
+  repo expects `rbg30` (see CHANGELOG v4.2.1).
 - Framework choice is deliberate: see the
   [LVGL feasibility memo](docs/LVGL-FEASIBILITY.md) — verdict: *feasible but not
   recommended* for this target (retained-mode UI buys zero here). Sources cited.

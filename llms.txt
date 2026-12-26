@@ -13,6 +13,7 @@
 ## Data & config
 
 - [Demo frame](docs/demo/ticker.demo.json): sanitized `ticker.v1` example (invented values) used by sim/screenshot tooling
+- [Gauge legend](README.md): G = Gemini, O = Claude/GPT ("other"); 7 = weekly window, 5 = 5-hour window; countdowns show time-to-reset, UTC correct
 - [Example SD config](config.example.json): optional `/config.json` seed values incl. QoL feature flags
 - [Config header template](include/sd_config.example.h): compile-time defaults + SD loader contract
 

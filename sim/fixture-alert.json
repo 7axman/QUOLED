@@ -6,7 +6,7 @@
   "page_s": 4,
   "alert": 1,
   "alert_msg": "node-a unreachable; low credit",
-  "sqw": {
+  "rbg30": {
     "batt_pct": 12,
     "batt_status": "Discharging",
     "charge_en": false,
