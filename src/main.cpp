@@ -68,10 +68,10 @@ struct TickerState {
   uint8_t  alert     = 0;
   char     alert_msg[24] = "";
 
-  int      rbg30_batt_pct = -1;
-  char     rbg30_status[16]  = "?";
-  bool     rbg30_charge_en   = false;
-  float    rbg30_temp_c      = 0.0f;
+  int      rgb30_batt_pct = -1;
+  char     rgb30_status[16]  = "?";
+  bool     rgb30_charge_en   = false;
+  float    rgb30_temp_c      = 0.0f;
 
   int      fleet_up    = 0;
   int      fleet_total = 0;
@@ -180,10 +180,10 @@ static bool parseTicker(const char* text, TickerState& s) {
   s.alert    = (uint8_t)clampInt(doc["alert"] | 0, 0, 255, 0);
   copyStr(s.alert_msg, sizeof(s.alert_msg), doc["alert_msg"]);
 
-  s.rbg30_batt_pct = clampInt(doc["rbg30"]["batt_pct"] | -1, -1, 100, -1);
-  copyStr(s.rbg30_status, sizeof(s.rbg30_status), doc["rbg30"]["batt_status"]);
-  s.rbg30_charge_en = doc["rbg30"]["charge_en"] | false;
-  s.rbg30_temp_c    = doc["rbg30"]["temp_c"] | 0.0f;
+  s.rgb30_batt_pct = clampInt(doc["rgb30"]["batt_pct"] | -1, -1, 100, -1);
+  copyStr(s.rgb30_status, sizeof(s.rgb30_status), doc["rgb30"]["batt_status"]);
+  s.rgb30_charge_en = doc["rgb30"]["charge_en"] | false;
+  s.rgb30_temp_c    = doc["rgb30"]["temp_c"] | 0.0f;
 
   s.fleet_up    = clampInt(doc["fleet"]["up"] | 0, 0, 9999, 0);
   s.fleet_total = clampInt(doc["fleet"]["total"] | 0, 0, 9999, 0);
@@ -293,16 +293,22 @@ static void drawFooter() {
 }
 
 static void drawPageOr() {
-  drawFrameHeader("OPENROUTER");
+  // BD fix v4.2.2: collision-free page 1 — the title carries the "today"
+  // context ("OR TODAY"), the spend figure stands alone, and the credit
+  // column reads "left" above the figure. Title stays <= 8 chars so the
+  // header age suffix (~Xm / STALE) always fits to its right.
+  drawFrameHeader("OR TODAY");
   display.setTextSize(2);
   display.setCursor(sx(0), 15);
   display.printf("$%.2f", g_state.or_spend);
   display.setTextSize(1);
-  display.setCursor(sx(78), 16);
-  display.print("today");
   if (g_state.or_cred_left >= 0.0f) {
-    display.setCursor(sx(78), 25);
-    display.printf("$%.1f cr", g_state.or_cred_left);
+    char crbuf[16];
+    snprintf(crbuf, sizeof crbuf, "$%.2f", g_state.or_cred_left);
+    display.setCursor(sx(SCREEN_W - 2 - 4 * 6), 15);                  // "left"
+    display.print("left");
+    display.setCursor(sx(SCREEN_W - 2 - (int)strlen(crbuf) * 6), 24); // "$11.49"
+    display.print(crbuf);
   }
 
   // OR Free daily request bar: free_used / free_limit
@@ -315,7 +321,7 @@ static void drawPageOr() {
 
   // Explicit integer request counter above footer.
   display.setCursor(sx(0), 46);
-  display.printf("OR Free: %d/%d", g_state.or_free_used, g_state.or_free_limit);
+  display.printf("Free %d/%d", g_state.or_free_used, g_state.or_free_limit);
   drawFooter();
 }
 

@@ -1,21 +1,39 @@
 # Changelog
 
+## v4.2.2 — 2026-12-26 (BD fix)
+
+- Rename: the battery-block JSON key is now `rgb30` (lowercase, like the
+  sibling keys); prose uses RGB30 (Powkiddy RGB30 handheld). Applied repo-wide;
+  the legacy spelling is privacy-gate-scanned (its grep must stay at 0).
+- Page-1 collision fix: header title is now "OR TODAY" (≤ 8 chars so the age
+  suffix always fits beside it); the "today" label under the spend figure is
+  gone; the credit column keeps "left" above "$11.49" (2 decimals); footer
+  reads "Free 312/1000"; the request bar sits at its original y.
+- Pixel-level layout QC in the render harness: every text bbox is asserted
+  in-bounds and non-intersecting (against other text and the bar), and the
+  age/STALE suffix presence is asserted.
+- docs/img regenerated with this repo as the source of truth; sha256-verified
+  against the working-tree renders (pages/alert via simulator, age/stale via
+  the host framebuffer harness).
+- Measured: static RAM 58,856 B (18.0%) unchanged; flash per build archived
+  in the working-tree evidence logs.
+
 ## v4.2.1 — 2026-12-26 (polish)
 
-- Page 1 legibility (legend-free reading): "today" moved under the big spend
-  figure; the credit column is right-aligned as "left" above the figure with 2
-  decimals; the request bar shifted 1 px down to keep clear margins.
+- Page-1 legibility (legend-free reading): credit column right-aligned as
+  "left" above the figure with 2 decimals; bar shifted 1 px down for margins.
+  (Superseded by the v4.2.2 collision fix.)
 - Gauge legend documented: README caption + table and an llms.txt line —
   G = Gemini, O = Claude/GPT ("other"), 7 = weekly window, 5 = 5-hour window,
   countdown = time to reset (UTC correct).
-- Wire-schema rename: the battery block key is `rbg30` throughout this public
-  repo (parser, struct fields, sim fixtures, demo frame, docs). The operator's
-  live host still emits the legacy key name; the host must emit `rbg30` before
-  any firmware built from this repo is flashed (flashing stays a separate,
-  gated decision). The legacy battery-key name itself is now gate-scanned.
+- Wire-schema rename: the battery block moved from the legacy internal key to
+  the public name (final key: `rgb30`, see v4.2.2). The operator's live host
+  still emits the legacy key name until updated; the host must emit `rgb30`
+  before any firmware built from this repo is flashed (flashing stays a
+  separate, gated decision). The legacy name is gate-scanned.
 - PROFILE-README.draft.md moved out of this repository (kept as a local-only
-  draft elsewhere, figures still labeled UNATTESTED); the repo ships no profile
-  content.
+  draft elsewhere, figures still labeled UNATTESTED); the repo ships no
+  profile content.
 - Measured delta vs v4.2.0: static RAM unchanged 58,856 B (18.0%); flash
   +88 B → 1,185,577 B (37.7%) for the page-1 label redesign (the sanitized
   repo copy builds at 1,185,517 B; comment/log-label sanitization accounts

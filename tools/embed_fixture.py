@@ -18,7 +18,7 @@ DST = ROOT / "include" / "fixture_default.h"
 
 REQUIRED_TOP = {"v", "ts", "dim", "shift_px", "page_s", "alert"}
 REQUIRED_NESTED = {
-    "rbg30": {"batt_pct", "batt_status", "charge_en", "temp_c"},
+    "rgb30": {"batt_pct", "batt_status", "charge_en", "temp_c"},
     "fleet": {"up", "total", "down"},
     "or": {"spend_today", "cred_left", "free_used", "free_limit", "currency"},
     "status": {"uptime_s", "heap", "wifi", "rssi", "src"},

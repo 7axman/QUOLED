@@ -6,7 +6,7 @@
   "page_s": 8,
   "alert": 0,
   "alert_msg": "",
-  "rbg30": {
+  "rgb30": {
     "batt_pct": 84,
     "batt_status": "Charging",
     "charge_en": true,

@@ -12,7 +12,8 @@ local JSON feed over LAN and renders two rotating pages. MIT licensed.
 
 ## What it does
 
-- **Two-page rotating UI** — page 1: spend today, credit left, free-request bar;
+- **Two-page rotating UI** — page 1: "OR TODAY" header over the spend figure,
+  credit-left column, free-request bar;
   page 2: a 2×2 grid of vertical quota gauges (weekly + 5-hour windows, two
   providers) with live reset countdowns (`4h12` / `37m`).
 - **Measured budget, no PSRAM** — static RAM 58,856 B / 327,680 B (**18.0%**);
@@ -108,7 +109,7 @@ safe default — an old publisher can never break a new firmware:
 | `shift_px` | 0–2 | burn-in shift amplitude |
 | `page_s` | s | page dwell time |
 | `alert` / `alert_msg` | 0/1, str | alert flag + message |
-| `rbg30.{batt_pct,batt_status,charge_en,temp_c}` | num/str/bool | battery sensor block |
+| `rgb30.{batt_pct,batt_status,charge_en,temp_c}` | num/str/bool | battery sensor block (RGB30 handheld) |
 | `fleet.{up,total,down[]}` | num/num/str[] | fleet health block |
 | `or.{spend_today,cred_left,free_used,free_limit,currency}` | num/str | API spend + free-quota block |
 | `g.{gem_wk,gem_5h,gem_5h_reset,cld_wk,cld_5h,cld_5h_reset}` | num/str | provider quota block (`-1` = unknown sentinel; resets accept short `DDThh:mm` or full ISO `Z` stamps) |
@@ -133,9 +134,10 @@ safe default — an old publisher can never break a new firmware:
   framebuffer render path). Runtime hardware behaviour — wifi heap headroom, real
   RSSI/power draw, SD endurance — awaits a bench window. The RAM figure counts
   static DRAM only.
-- The public wire schema names the battery block `rbg30`; the operator's live
-  host still emits the legacy key name until updated — firmware built from this
-  repo expects `rbg30` (see CHANGELOG v4.2.1).
+- The public wire schema names the battery block `rgb30` (RGB30 = the Powkiddy
+  RGB30 handheld whose sensor block this is); the operator's live host still
+  emits the legacy key name until updated — firmware built from this repo
+  expects `rgb30` (see CHANGELOG v4.2.2).
 - Framework choice is deliberate: see the
   [LVGL feasibility memo](docs/LVGL-FEASIBILITY.md) — verdict: *feasible but not
   recommended* for this target (retained-mode UI buys zero here). Sources cited.
