@@ -156,7 +156,7 @@ static int clampInt(int v, int lo, int hi, int fallback) {
 }
 
 // ------------------------------------------------------------------ parser
-// Accepts the compact m4-publisher shape. Unknown or missing fields fall back
+// Accepts the compact host-publisher shape. Unknown or missing fields fall back
 // to safe defaults rather than failing the whole frame.
 static bool parseTicker(const char* text, TickerState& s) {
   JsonDocument doc;
@@ -332,8 +332,8 @@ static bool fmtResetCountdown(const char* stamp, char* out, size_t n) {
   int hh = 0, mm = 0;
   if (sscanf(p, "%d:%d", &hh, &mm) != 2) return false;
   if (hh > 23 || mm > 59) return false;
-  // BD steer 2026-12-26: the countdown keeps ticking while the feed is stale —
-  // advance the frame epoch by the time elapsed since the last good frame.
+  // Keep the countdown ticking while the feed is stale: advance the frame
+  // epoch by the time elapsed since the last good frame.
   uint32_t age_s = g_last_good_ms ? (millis() - g_last_good_ms) / 1000 : 0;
   uint32_t now_sod = (g_state.ts + age_s) % 86400;         // seconds into UTC day
   uint32_t target  = (uint32_t)hh * 3600 + (uint32_t)mm * 60;

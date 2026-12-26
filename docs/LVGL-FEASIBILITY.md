@@ -86,7 +86,7 @@ runtime heap headroom still unverified.
 | Flash overhead | already in the measured baseline | library + selected fonts from a large catalog [6] | estimate ≥150–250 KB, not built (docs figure: > 180 kB recommended) [4] |
 | Fonts | bitmap fonts compiled in | extensive built-in selection, page-buffer friendly [6] | converter toolchain; built-in Montserrat family |
 | Fit for 4 static gauge pages | excellent — direct control, zero extra deps | good, marginal benefit over the current stack | poor ROI — no touch, no animation, no widget interaction needed |
-| Risk on no-PSRAM ESP32 | none (proven in sim + bench serial) | none | low technically; adds hand-written porting surface (flush/transpose/rounding) and heap pressure for zero feature gain |
+| Risk on no-PSRAM ESP32 | none (stack lineage serial-validated on bench hardware; this build is sim/build-level only) | none | low technically; adds hand-written porting surface (flush/transpose/rounding) and heap pressure for zero feature gain |
 
 ## Verdict
 

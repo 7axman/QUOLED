@@ -16,7 +16,7 @@ local JSON feed over LAN and renders two rotating pages. MIT licensed.
   page 2: a 2×2 grid of vertical quota gauges (weekly + 5-hour windows, two
   providers) with live reset countdowns (`4h12` / `37m`).
 - **Measured budget, no PSRAM** — static RAM 58,856 B / 327,680 B (**18.0%**);
-  flash used 1,185,489 B / 3,145,728 B (**37.7%**) on a 4 MB ESP32-PICO-D4
+  flash used 1,185,489 B of the 3,145,728 B huge_app app partition (**37.7%**; 4 MB chip)
   (PlatformIO size report; runtime heap headroom after WiFi connect is a separate,
   pending bench measurement).
 - **Default cadence** — poll every 30 s (`poll_s`), page dwell 8 s (`page_s`), both

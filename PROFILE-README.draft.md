@@ -22,8 +22,9 @@ firmware workflows.
   18.0% static RAM and 37.7% flash on a no-PSRAM ESP32-PICO-D4 (PlatformIO size
   report); sim-proven screenshot pipeline included. `C++ · PlatformIO · MIT`
 - **fm1-ble-m5stopwatch** — BLE stopwatch/MIDI experiment plus a fleet survey:
-  ~31 shipping BLE-MIDI custom firmwares catalogued, with a ~500 ms boot-spike
-  observation noted per device class. Research notes; repo access on request.
+  survey notes catalogued ~31 shipping BLE-MIDI custom firmwares and noted a
+  ~500 ms boot-spike per device class — UNATTESTED research figures; verify
+  against public sources before publishing anywhere. Repo access on request.
 - *(third slot reserved — next public build gets pinned here.)*
 
 **Stack**

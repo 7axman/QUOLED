@@ -237,6 +237,3 @@ static inline bool sdLoadWifi(const char* path, char* ssid, size_t ssidCap,
   Serial.printf("[M] wifi creds loaded network=%s\n", ssid);   // secret never printed
   return true;
 }
-
-// ------------------------------------------------------------------ [M] summary
-// When this header is written, report a 2-line [M] summary.

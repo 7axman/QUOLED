@@ -65,7 +65,7 @@ def main() -> int:
 
     header = """// GENERATED FILE -- do not edit by hand.
 // Regenerate:  python3 tools/embed_fixture.py
-// Source:      sim/fixture.json  (compact m4-publisher wire style)
+// Source:      sim/fixture.json  (compact host-publisher wire style)
 #pragma once
 
 // ticker.v1 fixture, embedded so the Wokwi sim runs with no network and no
