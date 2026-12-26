@@ -1,0 +1,22 @@
+# QUOLED
+
+> Tiny always-on quota & fleet-health status display for ESP32 + SSD1306 128×64 OLED.
+> Polls a local JSON feed over LAN, renders two rotating gauge pages, degrades
+> gracefully offline. MIT licensed.
+
+## Core
+
+- [README](README.md): overview, quick start, `ticker.v1` schema, measured build budget, screenshots
+- [LVGL feasibility memo](docs/LVGL-FEASIBILITY.md): verdict + cited sources for staying on Adafruit_GFX on a no-PSRAM ESP32
+- [Diagrams](docs/DIAGRAMS.md): data flow and page-cycle state machine (Mermaid)
+
+## Data & config
+
+- [Demo frame](docs/demo/ticker.demo.json): sanitized `ticker.v1` example (invented values) used by sim/screenshot tooling
+- [Example SD config](config.example.json): optional `/config.json` seed values incl. QoL feature flags
+- [Config header template](include/sd_config.example.h): compile-time defaults + SD loader contract
+
+## Optional
+
+- [Changelog](CHANGELOG.md): release history
+- [Sim fixtures](sim/): deterministic Wokwi frames (normal + alert states)

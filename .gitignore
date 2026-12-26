@@ -1,0 +1,11 @@
+# PlatformIO build artifacts
+.pio/
+build/
+
+# Real device configs (ship examples only)
+include/sd_config.h
+
+# Editor/OS droppings and backups
+*.bak*
+__pycache__/
+.DS_Store

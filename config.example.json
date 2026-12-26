@@ -1,0 +1,15 @@
+{
+  "publisher_url": "http://<host>:8150/ticker",
+  "poll_s": 30,
+  "page_s": 8,
+  "dim_day": 5,
+  "dim_night": 1,
+  "shift_px": 1,
+  "low_cred_usd": 3.0,
+  "silent_mode_when_ok": true,
+  "log_alerts_to_sd": true,
+  "fx_stale_age": true,
+  "fx_reset_countdown": true,
+  "fx_pixel_shift": true,
+  "fx_shift_min": 10
+}

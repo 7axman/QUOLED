@@ -1,0 +1,39 @@
+# Changelog
+
+## v4.2.0 — 2026-12-26
+
+- UI de-clutter: page-indicator dots and the `dim/sh` footer telemetry removed;
+  the footer now prints `!ALERT` only while an alert is active.
+- Three QoL features, each behind a config flag (default ON):
+  - **Feed-age indicator**: header shows `~Xm` once the last good frame ages past
+    2× the poll interval, and `STALE` past the stale threshold.
+  - **Compact reset countdown**: 5h quota cells show `4h12` / `37m` instead of raw
+    stamps, with a graceful `HH:MM` fallback; the countdown keeps ticking while the
+    feed is stale (frame epoch advanced by elapsed time since the last good frame).
+  - **Time-based pixel shift**: burn-in protection advances on a wall-clock cadence
+    (`fx_shift_min`, default 10), independent of page changes.
+- **Fix**: 5h reset-stamp buffers widened 12 → 24 bytes. Full ISO-8601 `Z` stamps
+  (what live publishers emit) were silently truncated, breaking countdown parsing.
+- Demo-data infrastructure: `docs/demo/ticker.demo.json` (sanitized, invented
+  values), sim-only `-DQUOLED_DEMO=1` build flag, and a host-framebuffer render
+  path that injects the demo frame through the real parse path for screenshot
+  generation. Output pipeline: Wokwi CLI screenshots + 4× nearest-neighbour PNGs.
+- Docs: LVGL feasibility memo rev 2.1 (independent red-team pass applied);
+  Mermaid data-flow + page-cycle diagrams (`docs/DIAGRAMS.md`); hero SVG.
+- Measured build budget (PlatformIO, env `ttgo-lora32-v21`):
+  static RAM 58,856 B / 327,680 B (18.0%); flash used (ELF) 1,185,489 B /
+  3,145,728 B (37.7%); `firmware.bin` image 1,201,504 B. Size reports archived
+  beside the working tree.
+
+## v4.1.x lineage (pre-public development)
+
+- SD beacon config (`/config.json`, wifi credential file on the card), HTTP
+  polling of the `ticker.v1` feed, alert JSONL logging with a 100-entry in-memory
+  ring fallback, and graceful degradation at every step (no SD → defaults,
+  no credentials → offline, poll failure → hold last good frame).
+- Page 2 reworked into a 2×2 vertical-gauge quota grid (weekly + 5h windows for
+  two providers), orientation deliberately orthogonal to page 1's single
+  horizontal bar for anti-burn-in.
+
+Hardware flashing remains a separate, explicitly gated decision. Everything in
+this release line is verified at build/simulator level only.
